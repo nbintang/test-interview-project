@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #172033;
+    --color-paper: #f6f8fb;
+    --color-line: #dce4ee;
+    --color-brand: #1d4ed8;
+}
+
+@layer base {
+    body { @apply bg-paper font-sans text-ink min-h-screen; }
+    button { @apply cursor-pointer; }
+    h1 { @apply text-3xl font-semibold tracking-tight break-words md:text-4xl; }
+    h2 { @apply text-lg font-semibold; }
+    :focus-visible { @apply outline-2 outline-offset-4 outline-brand; }
+    input, select, textarea { @apply w-full rounded-md border border-slate-400 bg-white px-3 py-2 min-h-11; }
+    [aria-invalid=true] { @apply border-red-700; }
+}
+
+@layer components {
+    .admin-shell { @apply grid md:grid-cols-[14rem_minmax(0,1fr)]; }
+    .sidebar { @apply bg-slate-950 text-white px-5 py-4 flex flex-wrap gap-x-5 gap-y-3 items-center md:sticky md:top-0 md:h-screen md:flex-col md:items-stretch md:gap-10 md:px-6 md:py-8; }
+    .brand { @apply text-lg font-semibold tracking-tight; }
+    .brand span { @apply ml-1.5 font-normal text-blue-300; }
+    .nav { @apply order-3 w-full flex flex-wrap gap-1 md:order-0 md:flex-col; }
+    .nav a { @apply rounded-md px-3 py-2 text-sm text-slate-200 hover:bg-slate-800; }
+    .nav a[aria-current=page] { @apply bg-blue-800 text-white; }
+    .sidebar :focus-visible { @apply outline-blue-300; }
+    .logout { @apply ml-auto md:ml-0 md:mt-auto; }
+    .logout .action { @apply text-blue-200; }
+    .workspace { @apply w-full min-w-0 max-w-7xl mx-auto p-4 sm:p-8 lg:p-10; }
+    .guest-shell { @apply grid place-items-center; }
+    .login-panel { @apply mx-auto max-w-3xl overflow-hidden rounded-xl border border-line bg-white grid md:grid-cols-2; }
+    .login-intro { @apply bg-slate-950 p-6 text-white flex flex-col gap-8 md:p-9 md:gap-24; }
+    .login-panel .form-stack { @apply p-6 md:p-9; }
+    .page-header, .section-header { @apply flex flex-wrap items-center justify-between gap-3 mb-5; }
+    .panel { @apply min-w-0 rounded-xl border border-line bg-white p-5 mb-5; }
+    .data-panel { @apply p-0; }
+    .button { @apply inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold; }
+    .primary { @apply bg-brand text-white hover:bg-blue-800; }
+    .secondary { @apply border border-slate-400 bg-white hover:bg-slate-100; }
+    .destructive { @apply bg-red-700 text-white hover:bg-red-800; }
+    .action { @apply text-sm font-semibold text-brand hover:underline break-words; }
+    .danger, .error { @apply text-red-800; }
+    .actions { @apply flex flex-wrap items-center gap-3; }
+    .muted, .sku { @apply text-sm text-slate-600; }
+    .sku, .number { @apply tabular-nums; }
+    .sku { @apply font-medium; }
+    .field { @apply grid gap-1.5 min-w-0; }
+    .field label { @apply text-sm font-semibold; }
+    .form-stack { @apply grid gap-5 max-w-3xl; }
+    .form-columns { @apply grid gap-5 sm:grid-cols-2; }
+    .filters { @apply grid items-start gap-4 md:grid-cols-[2fr_1fr_auto]; }
+    .filters .actions { @apply md:pt-6; }
+    .notice { @apply rounded-md border border-blue-200 bg-blue-50 px-4 py-3 mb-5 text-blue-950; }
+    .notice-error { @apply border-red-200 bg-red-50 text-red-900; }
+    .metrics { @apply grid gap-3 mb-5 sm:grid-cols-3; }
+    .metrics div { @apply bg-white border border-line border-t-2 border-t-blue-700 rounded-lg p-4; }
+    .metrics dt, .product-facts dt { @apply text-sm text-slate-600; }
+    .metrics dd { @apply text-3xl font-semibold tabular-nums mt-2; }
+    .recent li { @apply flex flex-wrap items-center justify-between gap-3 border-t border-line py-3; }
+    .table-wrap { @apply overflow-x-auto rounded-t-xl; }
+    table { @apply w-full text-left text-sm; }
+    th { @apply bg-slate-100 font-semibold; }
+    td, th { @apply border-b border-line px-4 py-3 align-middle; }
+    td:first-child { @apply min-w-28 break-words; }
+    td:has(.actions) { @apply min-w-24; }
+    .category-description { @apply max-w-96 whitespace-pre-wrap break-words; }
+    .pagination .actions, .empty-state { @apply p-4; }
+    .status { @apply inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold; }
+    .status-empty { @apply bg-red-100 text-red-900; }
+    .status-low { @apply bg-amber-100 text-amber-900; }
+    .status-available { @apply bg-emerald-100 text-emerald-900; }
+    .back-link { @apply inline-block mb-4; }
+    .product-facts { @apply grid gap-4 sm:grid-cols-3; }
+    .product-facts dd { @apply mt-1 font-semibold break-words; }
+    .description { @apply mt-1 whitespace-pre-wrap wrap-anywhere; }
+    dialog { @apply fixed m-auto rounded-xl border border-line p-5 max-w-[min(28rem,calc(100vw-2rem))] wrap-anywhere; }
+    dialog .actions { @apply mt-5 justify-end; }
+    dialog::backdrop { background: rgb(15 23 42 / 65%); }
+}
+
